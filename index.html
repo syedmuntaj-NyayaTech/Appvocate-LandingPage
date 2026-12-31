@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+        <title>appvocate | Practice management for Indian advocates</title>
+        <meta name="description" content="One app for advocates to run their entire practice, and one app for people to reach the right advocate directly.">
+        <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon-32.png">
+        <link rel="icon" type="image/png" sizes="64x64" href="/assets/icon-64.png">
+        <link rel="apple-touch-icon" href="/assets/icon-180.png">
+        <meta name="theme-color" content="#F97316">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="appvocate">
+        <meta property="og:description" content="One app for advocates to run their entire practice, and one app for people to reach the right advocate directly.">
+        <meta property="og:image" content="https://appvocate.com/assets/og.png">
+        <meta name="twitter:card" content="summary_large_image">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Instrument+Serif:ital@1&family=Figtree:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Sans+Telugu:wght@400;600;800&family=Noto+Sans+Devanagari:wght@400;600;800&display=swap">
+        <script>
+            document.documentElement.classList.add('js');
+        </script>
+        <link rel="stylesheet" href="/_astro/index.BmG-f_yY.css">
+    </head>
+    <body>
+        <!-- =================== SECTION: nav =================== -->
+        <header class="nav">
+            <div class="wrap">
+                <a class="logo" href="#top" aria-label="appvocate home">
+                    <img src="assets/logo.png" alt="appvocate" width="1200" height="194" class="logo-img">
+                </a>
+                <nav class="nav-links" aria-label="Main">
+                    <a href="#help">Find help</a>
+                    <a href="#intake">Features</a>
+                    <a href="#drafting">Drafting</a>
+                    <a href="#clients">For clients</a>
+                    <a href="#pricing">Pricing</a>
+                    <a href="#faq">FAQ</a>
+                </nav>
+                <div class="nav-right">
+                    <div class="langsw" role="group" aria-label="Language">
+                        <button type="button" data-setlang="en" aria-pressed="true" lang="en">EN</button>
+                        <button type="button" data-setlang="te" aria-pressed="false" lang="te" title="తెలుగు">తె</button>
+                        <button type="button" data-setlang="hi" aria-pressed="false" lang="hi" title="हिन्दी">हि</button>
+                    </div>
+                    <a class="btn btn-primary btn-nav" href="#join">Join the launch list</a>
+                    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="mobileMenu" aria-label="Open menu">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M4 7h16M4 12h16M4 17h16"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="wrap mobile-menu" id="mobileMenu">
+                <a href="#help">Find help</a>
+                <a href="#intake">Features</a>
+                <a href="#drafting">Drafting</a>
+                <a href="#clients">For clients</a>
+                <a href="#pricing">Pricing</a>
+                <a href="#faq">FAQ</a>
+                <a class="btn btn-primary" href="#join" style="margin-top:12px;justify-content:center;border:0">Join the launch list</a>
+            </div>
+        </header>
+        <main id="top">
+            <!-- =================== SECTION: help (problem search, first screen) ===================
+     Visitors arriving from a search see a pop-up for their problem.
+     Detection: ?q= / ?utm_term= / ?keyword= / ?problem= / #<problem-id> / last URL path segment.
+     Problem content lives in PROBLEMS in the script. -->
+            <section id="help" class="help" aria-labelledby="help-h">
+                <div class="qcols" aria-hidden="true">
+                    <div class="qcol" id="qcolA"></div>
+                    <div class="qcol b" id="qcolB"></div>
+                </div>
+                <div class="wrap">
+                    <span class="eyebrow">For anyone with a legal problem</span>
+                    <h1 id="help-h">
+                        What happened? <em class="it">We’ll show you where to start.</em>
+                    </h1>
+                    <p class="lead">Type your problem the way you’d search for it. See which law applies, which court to go to, the time limit, and talk to an advocate who handles it.</p>
+                    <form class="sbox" id="sbox" role="search" autocomplete="off">
+                        <label for="q" style="position:absolute;left:-9999px">Describe your legal problem</label>
+                        <div class="sfield">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                                <circle cx="11" cy="11" r="7"></circle>
+                                <path d="M20 20l-4-4"></path>
+                            </svg>
+                            <input id="q" name="q" type="search" placeholder="e.g. husband harassing for dowry" aria-autocomplete="list" aria-controls="sugg" aria-expanded="false">
+                            <button class="btn btn-primary" type="submit">
+                                <span class="lbl">Find help</span>
+                                <span class="arrow">→</span>
+                            </button>
+                        </div>
+                        <div class="sugg" id="sugg" role="listbox" aria-label="Matching problems" hidden></div>
+                    </form>
+                    <div class="pchips" id="pchips" role="group" aria-label="Common problems"></div>
+                    <!-- DEMO ONLY: remove this row before launch -->
+                    <div class="demo-row" data-demo>
+                        Preview what a visitor from Google sees:<button type="button" data-sim="divorce in vijayawada">divorce</button>
+                        <button type="button" data-sim="house harassment by in-laws">harassment at home</button>
+                        <button type="button" data-sim="cheque bounce case">cheque bounce</button>
+                        <button type="button" data-sim="police arrested my son bail">arrest</button>
+                    </div>
+                    <div id="answer" aria-live="polite"></div>
+                </div>
+            </section>
+            <div class="lmodal" id="lmodal" role="dialog" aria-modal="true" aria-labelledby="lm-title" hidden></div>
+            <!-- =================== SECTION: hero =================== -->
+            <section class="hero dark" id="advocates" aria-labelledby="hero-h">
+                <div class="wrap">
+                    <span class="pill">
+                        <span class="pulse"></span>For advocates · Launching <span data-launch>November 2026</span>
+                    </span>
+                    <h2 id="hero-h" class="hero-title">
+                        <span class="line">
+                            <span>Your whole practice,</span>
+                        </span>
+                        <span class="line">
+                            <span>
+                                <em class="it">on autopilot.</em>
+                            </span>
+                        </span>
+                    </h2>
+                    <p class="lead">Cases, cause lists, limitation dates, court-format drafts and client updates in one app built for Indian courts. And a free app that lets people reach the right advocate directly.</p>
+                    <div class="cta-row">
+                        <a class="btn btn-primary" href="#join">
+                            Join the launch list <span class="arrow">→</span>
+                        </a>
+                        <a class="btn btn-ghost" href="#intake">See how it works</a>
+                    </div>
+                    <div class="meta-row">
+                        <span>Android, iOS &amp; Web</span>
+                        <span>English, తెలుగు, हिन्दी + more</span>
+                        <span>Free for clients</span>
+                    </div>
+                    <!-- MEDIA SLOT: hero. Replace the mock below with the hero video when ready.
+         <video autoplay muted loop playsinline poster="hero.jpg" src="hero.mp4"></video> -->
+                    <div class="stage media-slot-hero" data-video="hero.mp4" aria-label="Preview of the advocate dashboard and client app">
+                        <div class="win">
+                            <div class="win-bar">
+                                <i></i>
+                                <i></i>
+                                <i></i>
+                                <span class="url">app.appvocate.com/today</span>
+                            </div>
+                            <div class="win-body">
+                                <div class="win-side" aria-hidden="true">
+                                    <b class="on"></b>
+                                    <b></b>
+                                    <b></b>
+                                    <b></b>
+                                    <b></b>
+                                </div>
+                                <div class="win-main">
+                                    <div class="win-head">
+                                        <h4>Today’s cause list</h4>
+                                        <span class="chip">Fri, 6 Nov · 4 hearings</span>
+                                    </div>
+                                    <div class="row">
+                                        <span class="t">10:30</span>
+                                        <span class="c">
+                                            <b>O.S. 214/2025 · Ramaiah v. Lakshmi</b>
+                                            <span>Prl. Junior Civil Judge, Vijayawada · Hall 4</span>
+                                        </span>
+                                        <span class="chip">Evidence</span>
+                                    </div>
+                                    <div class="row">
+                                        <span class="t">11:15</span>
+                                        <span class="c">
+                                            <b>C.P. 18/2026 · Srinivas v. Sai Constructions</b>
+                                            <span>AP RERA, Vijayawada</span>
+                                        </span>
+                                        <span class="chip">Arguments</span>
+                                    </div>
+                                    <div class="row target">
+                                        <span class="t">12:00</span>
+                                        <span class="c">
+                                            <b>C.C. 92/2026 · Padma v. Star Motors</b>
+                                            <span>District Consumer Commission, Krishna</span>
+                                        </span>
+                                        <span class="chip hot">Moved → 14 Nov</span>
+                                    </div>
+                                    <div class="row">
+                                        <span class="t">14:30</span>
+                                        <span class="c">
+                                            <b>W.P. 11402/2026 · Rao v. State of A.P.</b>
+                                            <span>High Court of Andhra Pradesh, Amaravati</span>
+                                        </span>
+                                        <span class="chip ok">Admission</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <span class="sample-tag">SAMPLE DATA</span>
+                        <div class="phone" aria-hidden="true">
+                            <div class="island"></div>
+                            <div class="screen">
+                                <span class="small" style="font-size:10px">Your case</span>
+                                <h5>Padma v. Star Motors</h5>
+                                <div class="p-card">
+                                    <div class="k">Next hearing</div>
+                                    <div class="v">Sat, 14 Nov · 12:00</div>
+                                </div>
+                                <div class="p-card" style="display:grid;gap:6px">
+                                    <div class="p-step done">
+                                        <i></i>Complaint filed
+                                    </div>
+                                    <div class="p-step done">
+                                        <i></i>Notice to opposite party
+                                    </div>
+                                    <div class="p-step now">
+                                        <i></i>Written version
+                                    </div>
+                                    <div class="p-step">
+                                        <i></i>Evidence
+                                    </div>
+                                </div>
+                                <div class="p-card">
+                                    <div class="k">Your advocate</div>
+                                    <div class="v">Adv. K. Rao</div>
+                                </div>
+                                <div class="p-card">
+                                    <div class="k">Documents</div>
+                                    <div class="v">7 shared · 1 requested</div>
+                                </div>
+                                <div style="margin-top:auto;background:var(--ink);color:#fff;border-radius:10px;padding:9px;text-align:center;font-weight:600;font-size:11px">Message your advocate</div>
+                            </div>
+                        </div>
+                        <div class="toast" role="status">
+                            <span class="ic">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A1634" stroke-width="2.6">
+                                    <path d="M5 12l5 5L20 7"></path>
+                                </svg>
+                            </span>
+                            <span>
+                                <b>Hearing moved to 14 Nov.</b>
+                                <br>
+                                <span class="small">Client notified on WhatsApp and in the app.</span>
+                            </span>
+                        </div>
+                        <svg class="cursor" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M4 2l16 9-7 2-3 7z" fill="#FAFAF7" stroke="#0A1634" stroke-width="1.5" stroke-linejoin="round"></path>
+                        </svg>
+                    </div>
+                </div>
+                <!-- =================== SECTION: courts marquee =================== -->
+                <div class="courts">
+                    <p class="lbl">Built around the forums you appear before</p>
+                    <div class="marquee" aria-hidden="true">
+                        <span>Supreme Court</span>
+                        <span>High Courts</span>
+                        <span>District &amp; Sessions Courts</span>
+                        <span>Consumer Commissions</span>
+                        <span>RERA Authorities</span>
+                        <span>DRT &amp; DRAT</span>
+                        <span>NCLT</span>
+                        <span>MACT</span>
+                        <span>Family Courts</span>
+                        <span>Lok Adalats</span>
+                        <span>Labour Courts</span>
+                        <span>GST Appellate Authorities</span>
+                        <span>Supreme Court</span>
+                        <span>High Courts</span>
+                        <span>District &amp; Sessions Courts</span>
+                        <span>Consumer Commissions</span>
+                        <span>RERA Authorities</span>
+                        <span>DRT &amp; DRAT</span>
+                        <span>NCLT</span>
+                        <span>MACT</span>
+                        <span>Family Courts</span>
+                        <span>Lok Adalats</span>
+                        <span>Labour Courts</span>
+                        <span>GST Appellate Authorities</span>
+                    </div>
+                </div>
+            </section>
+            <!-- =================== SECTION: intake (4 ways in) =================== -->
+            <section id="intake" class="band light" aria-labelledby="intake-h">
+                <div class="wrap">
+                    <div class="sec-head reveal">
+                        <span class="eyebrow">Intake</span>
+                        <h2 id="intake-h">
+                            Four ways a case comes in. <em class="it">One diary.</em>
+                        </h2>
+                        <p class="lead">However a matter reaches you, it lands in the same case file, with parties, court, stage and next date filled in.</p>
+                    </div>
+                    <div class="split">
+                        <div class="tabs reveal" role="tablist" aria-label="Ways to add a case">
+                            <button class="tab" role="tab" id="t1" aria-selected="true" aria-controls="p1">
+                                <span class="n">01</span>
+                                <b>Client request</b>
+                                <span>A client posts their problem in the app and it arrives with documents attached.</span>
+                            </button>
+                            <button class="tab" role="tab" id="t2" aria-selected="false" aria-controls="p2">
+                                <span class="n">02</span>
+                                <b>CNR import</b>
+                                <span>Paste a CNR number and pull the case history and next date.</span>
+                            </button>
+                            <button class="tab" role="tab" id="t3" aria-selected="false" aria-controls="p3">
+                                <span class="n">03</span>
+                                <b>Scan a document</b>
+                                <span>Photograph a summons or order. The details are read for you.</span>
+                            </button>
+                            <button class="tab" role="tab" id="t4" aria-selected="false" aria-controls="p4">
+                                <span class="n">04</span>
+                                <b>Add it yourself</b>
+                                <span>A short form for matters still at notice stage.</span>
+                            </button>
+                        </div>
+                        <!-- MEDIA SLOT: intake. One short loop per tab can replace each .panel -->
+                        <div class="media-slot reveal" data-video="intake.mp4">
+                            <div class="panel" id="p1" role="tabpanel" aria-labelledby="t1">
+                                <div class="mock">
+                                    <span class="k">New request · Consumer</span>
+                                    <div class="field">
+                                        <em>From</em>Lakshmi P., Gollapudi
+                                    </div>
+                                    <div class="field">
+                                        <em>Issue</em>
+                                        <span class="typing">Builder has not handed over my flat for 3 years</span>
+                                    </div>
+                                    <div class="extract">
+                                        <span class="chip">Sale agreement.pdf</span>
+                                        <span class="chip">Receipts (6)</span>
+                                        <span class="chip hot">Suggested forum: AP RERA</span>
+                                    </div>
+                                </div>
+                                <button class="btn btn-primary" style="justify-self:start" tabindex="-1">Accept &amp; open file</button>
+                            </div>
+                            <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" data-off>
+                                <div class="mock">
+                                    <span class="k">CNR lookup</span>
+                                    <div class="field">
+                                        <em>CNR</em>
+                                        <span class="mono">APKR010012342026</span>
+                                    </div>
+                                </div>
+                                <div class="mock">
+                                    <span class="k">Found</span>
+                                    <div class="field">
+                                        <em>Case</em>O.S. 214/2025
+                                    </div>
+                                    <div class="field">
+                                        <em>Court</em>Prl. JCJ, Vijayawada
+                                    </div>
+                                    <div class="field">
+                                        <em>Next date</em>
+                                        <b>14 Nov 2026 · Evidence</b>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" data-off>
+                                <div class="scanbox">Summons · page 1 of 2</div>
+                                <div class="extract">
+                                    <span class="chip ok">Court ✓</span>
+                                    <span class="chip ok">Case no. ✓</span>
+                                    <span class="chip ok">Appearance date ✓</span>
+                                    <span class="chip ok">Parties ✓</span>
+                                </div>
+                            </div>
+                            <div class="panel" id="p4" role="tabpanel" aria-labelledby="t4" data-off>
+                                <div class="mock">
+                                    <span class="k">New matter</span>
+                                    <div class="field">
+                                        <em>Type</em>Cheque dishonour · NI Act s.138
+                                    </div>
+                                    <div class="field">
+                                        <em>Dishonour memo received</em>02 Nov 2026
+                                    </div>
+                                    <div class="field">
+                                        <em>Demand notice due by</em>
+                                        <b style="color:var(--orange)">02 Dec 2026</b>
+                                    </div>
+                                </div>
+                                <span class="small">Dates are worked out from the facts you enter.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- =================== SECTION: limitation watch =================== -->
+            <section id="limitation" class="band dark" aria-labelledby="lim-h">
+                <div class="wrap">
+                    <div class="sec-head reveal">
+                        <span class="eyebrow">Limitation watch</span>
+                        <h2 id="lim-h">
+                            Every limitation date, <em class="it">counted down.</em>
+                        </h2>
+                        <p class="lead">Enter the date of the order or the cause of action. The app works out the last day, counts down and reminds you, your junior and your clerk.</p>
+                    </div>
+                    <div class="lim-grid">
+                        <article class="lim reveal">
+                            <span class="law">CP Act 2019 · s.41</span>
+                            <h3>Appeal to State Commission</h3>
+                            <div class="days" data-count="12">
+                                12<small>days left</small>
+                            </div>
+                            <div class="bar">
+                                <i data-w="73"></i>
+                            </div>
+                            <p>45 days from the District Commission’s order.</p>
+                        </article>
+                        <article class="lim reveal">
+                            <span class="law">RERA 2016 · s.44(2)</span>
+                            <h3>Appeal to Appellate Tribunal</h3>
+                            <div class="days" data-count="41">
+                                41<small>days left</small>
+                            </div>
+                            <div class="bar">
+                                <i data-w="32"></i>
+                            </div>
+                            <p>60 days from receipt of the Authority’s order.</p>
+                        </article>
+                        <article class="lim urgent reveal">
+                            <span class="law">SARFAESI · s.17(1)</span>
+                            <h3>Securitisation application</h3>
+                            <div class="days" data-count="3">
+                                3<small>days left</small>
+                            </div>
+                            <div class="bar">
+                                <i data-w="93"></i>
+                            </div>
+                            <p>45 days from the date the measure was taken.</p>
+                        </article>
+                        <article class="lim reveal">
+                            <span class="law">NI Act · s.142(1)(b)</span>
+                            <h3>Cheque bounce complaint</h3>
+                            <div class="days" data-count="19">
+                                19<small>days left</small>
+                            </div>
+                            <div class="bar">
+                                <i data-w="37"></i>
+                            </div>
+                            <p>One month from the date the cause of action arises.</p>
+                        </article>
+                    </div>
+                </div>
+            </section>
+            <!-- =================== SECTION: drafting =================== -->
+            <section id="drafting" class="band light" aria-labelledby="draft-h">
+                <div class="wrap split">
+                    <div class="reveal">
+                        <div class="sec-head" style="margin-bottom:0">
+                            <span class="eyebrow">Drafting</span>
+                            <h2 id="draft-h">
+                                Drafts in the format <em class="it">the court accepts.</em>
+                            </h2>
+                            <p class="lead">Cause title, parties, provisions and verification come from the case file. Pick the court and the language, and edit from there.</p>
+                        </div>
+                        <ul class="ticks">
+                            <li>Formats for lower courts, High Courts, the Supreme Court and tribunals</li>
+                            <li>All 22 scheduled languages, side by side with English</li>
+                            <li>Plaints, petitions, applications, affidavits, vakalats and legal notices</li>
+                            <li>Version history on every draft</li>
+                        </ul>
+                    </div>
+                    <div class="draft-shell reveal">
+                        <div class="draft-bar">
+                            <span class="small mono">Plaint · O.S. ___ / 2026</span>
+                            <div class="langs" role="group" aria-label="Draft language">
+                                <button aria-pressed="true" data-lang="en">English</button>
+                                <button aria-pressed="false" data-lang="te">తెలుగు</button>
+                                <button aria-pressed="false" data-lang="hi">हिन्दी</button>
+                            </div>
+                        </div>
+                        <div class="paper-doc" id="doc" data-lang="en" aria-live="polite"></div>
+                    </div>
+                </div>
+            </section>
+            <!-- =================== SECTION: two views of one case =================== -->
+            <section id="views" class="band dark" aria-labelledby="views-h">
+                <div class="wrap">
+                    <div class="sec-head reveal">
+                        <span class="eyebrow">One case, two views</span>
+                        <h2 id="views-h">
+                            You see the file. <em class="it">Your client sees progress.</em>
+                        </h2>
+                        <p class="lead">Every update you make in the diary appears in the client’s app in plain language, so the “what happened today?” calls stop.</p>
+                    </div>
+                    <div class="toggle reveal" role="group" aria-label="Choose a view">
+                        <span class="knob" aria-hidden="true"></span>
+                        <button aria-pressed="true" data-view="adv">Advocate</button>
+                        <button aria-pressed="false" data-view="cli">Client</button>
+                    </div>
+                    <div class="views reveal">
+                        <div class="view" id="v-adv">
+                            <div class="vcard">
+                                <span class="eyebrow">Case file</span>
+                                <h3>C.C. 92/2026 · Padma v. Star Motors Pvt. Ltd.</h3>
+                                <dl class="kv">
+                                    <dt>Forum</dt>
+                                    <dd>District Consumer Disputes Redressal Commission, Krishna</dd>
+                                    <dt>Provisions</dt>
+                                    <dd>ss.2(11), 2(47), 35 CP Act, 2019</dd>
+                                    <dt>Stage</dt>
+                                    <dd>Written version of OP awaited</dd>
+                                    <dt>Next date</dt>
+                                    <dd>
+                                        <b style="color:var(--orange)">14 Nov 2026</b>
+                                    </dd>
+                                    <dt>Team</dt>
+                                    <dd>Adv. K. Rao · Junior: S. Devi · Clerk: Ravi</dd>
+                                </dl>
+                            </div>
+                            <div class="vcard">
+                                <span class="eyebrow">Proceedings</span>
+                                <div class="timeline">
+                                    <div>
+                                        <span class="d">06 Nov</span>Adjourned; OP sought time for written version
+                                    </div>
+                                    <div>
+                                        <span class="d">09 Oct</span>Notice served on OP
+                                    </div>
+                                    <div>
+                                        <span class="d">18 Sep</span>Complaint admitted
+                                    </div>
+                                    <div>
+                                        <span class="d">02 Sep</span>Complaint filed with 7 documents
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="view" id="v-cli" data-off>
+                            <div class="vcard">
+                                <span class="eyebrow">Your case today</span>
+                                <p class="plain">
+                                    The company asked the Commission for more time to reply. Your next date is <b style="color:var(--orange)">Saturday, 14 November</b>. You don’t need to attend.
+                                </p>
+                                <span class="small">Updated by Adv. K. Rao · 6 Nov, 1:10 pm</span>
+                            </div>
+                            <div class="vcard">
+                                <span class="eyebrow">Where your case is</span>
+                                <div class="timeline">
+                                    <div>
+                                        <span class="d">Done</span>Your complaint was filed
+                                    </div>
+                                    <div>
+                                        <span class="d">Done</span>The company was given notice
+                                    </div>
+                                    <div>
+                                        <span class="d" style="color:var(--orange)">Now</span>Waiting for the company’s reply
+                                    </div>
+                                    <div>
+                                        <span class="d">Next</span>Evidence
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- =================== SECTION: AI junior =================== -->
+            <section id="ai" class="band light" aria-labelledby="ai-h">
+                <div class="wrap split">
+                    <div class="sec-head reveal" style="margin-bottom:0">
+                        <span class="eyebrow">AI assistant</span>
+                        <h2 id="ai-h">
+                            A junior who has <em class="it">read every file.</em>
+                        </h2>
+                        <p class="lead">Ask about any of your matters in plain words. Answers point to the section, the order or the page they came from, so you can check before you rely on them.</p>
+                        <a class="more" href="#faq">How the assistant handles your data →</a>
+                    </div>
+                    <div class="chat reveal" id="chat" aria-live="polite">
+                        <div class="msg me">What’s pending in Padma v. Star Motors before the 14th?</div>
+                        <div class="msg ai" id="aiAns">
+                            <span id="aiText"></span>
+                            <div class="cite" id="aiCite" hidden>
+                                <span class="chip">Order dt. 06.11.2026</span>
+                                <span class="chip">s.38(2)(a) CP Act</span>
+                            </div>
+                        </div>
+                        <div class="chat-input">
+                            Ask about a case, a section or a judgment
+                            <span class="send">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0A1634" stroke-width="2.4">
+                                    <path d="M5 12h14M13 6l6 6-6 6"></path>
+                                </svg>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- =================== SECTION: for clients =================== -->
+            <section id="clients" class="band orange" aria-labelledby="cli-h">
+                <div class="wrap">
+                    <div class="sec-head reveal">
+                        <span class="eyebrow" style="color:var(--ink)">For people who need a lawyer</span>
+                        <h2 id="cli-h">
+                            Need an advocate? <em class="it">Ask the app.</em>
+                        </h2>
+                        <p class="lead" style="opacity:.85">Describe your problem in your own language. The app tells you which court or forum it belongs in and connects you with advocates who practise there.</p>
+                    </div>
+                    <div class="steps">
+                        <div class="step reveal">
+                            <span class="num">1</span>
+                            <h3>Tell us what happened</h3>
+                            <p>Type or speak in Telugu, Hindi, English or your language. Add photos of your papers.</p>
+                        </div>
+                        <div class="step reveal">
+                            <span class="num">2</span>
+                            <h3>Choose your advocate</h3>
+                            <p>See enrolled advocates by practice area and court. You decide who to talk to.</p>
+                        </div>
+                        <div class="step reveal">
+                            <span class="num">3</span>
+                            <h3>Follow your case</h3>
+                            <p>Hearing dates, updates and documents in one place, with reminders before every date.</p>
+                        </div>
+                    </div>
+                    <div class="client-cta reveal">
+                        <!-- TODO: replace href="#join" with the real Play Store / App Store links at launch -->
+                        <a class="store" href="#join">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M4 3l10 9-10 9zM15 13l3 3-12 6zM15 11l-9-8 12 5zM19 9l3 3-3 3-3-3z"></path>
+                            </svg>
+                            <span>
+                                Coming soon on<b>Google Play</b>
+                            </span>
+                        </a>
+                        <a class="store" href="#join">
+                            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M16 2c0 1.5-1.2 3-2.7 3C13.2 3.6 14.5 2 16 2zM19.5 17c-.8 1.8-1.8 3.6-3.2 3.6-1.3 0-1.7-.8-3.2-.8s-2 .8-3.2.8C8.5 20.6 6 17 6 13.4 6 10.3 8 8.6 10 8.6c1.3 0 2.3.8 3 .8.7 0 2-.9 3.4-.8.6 0 2.3.2 3.4 1.8-3 1.8-2.5 5.6-.3 6.6z"></path>
+                            </svg>
+                            <span>
+                                Coming soon on<b>App Store</b>
+                            </span>
+                        </a>
+                        <span style="font-weight:600">Free for clients. Always.</span>
+                    </div>
+                </div>
+            </section>
+            <!-- =================== SECTION: feature grid =================== -->
+            <section id="features" class="band light" aria-labelledby="feat-h">
+                <div class="wrap">
+                    <div class="sec-head reveal">
+                        <span class="eyebrow">Everything else</span>
+                        <h2 id="feat-h">
+                            …and the rest of <em class="it">the chamber.</em>
+                        </h2>
+                    </div>
+                    <div class="fgrid">
+                        <div class="fcol reveal">
+                            <h3>
+                                Practice <span>06</span>
+                            </h3>
+                            <ul>
+                                <li>
+                                    <b>Case diary</b>
+                                    <span>Every matter, stage and date in one list</span>
+                                </li>
+                                <li>
+                                    <b>Cause list sync</b>
+                                    <span>Next dates pulled from eCourts</span>
+                                </li>
+                                <li>
+                                    <b>Hearing reminders</b>
+                                    <span>Evening-before and morning-of alerts</span>
+                                </li>
+                                <li>
+                                    <b>Limitation watch</b>
+                                    <span>Countdowns for appeals, complaints and suits</span>
+                                </li>
+                                <li>
+                                    <b>Court fee calculator</b>
+                                    <span>By state, suit type and valuation</span>
+                                </li>
+                                <li>
+                                    <b>Document vault</b>
+                                    <span>Pleadings, orders and evidence per case</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="fcol reveal">
+                            <h3>
+                                Drafting <span>06</span>
+                            </h3>
+                            <ul>
+                                <li>
+                                    <b>Court-format templates</b>
+                                    <span>Cause title and verification built in</span>
+                                </li>
+                                <li>
+                                    <b>22 languages</b>
+                                    <span>Bilingual drafts for vernacular courts</span>
+                                </li>
+                                <li>
+                                    <b>Legal notices</b>
+                                    <span>NI Act, consumer, recovery and reply notices</span>
+                                </li>
+                                <li>
+                                    <b>Affidavits &amp; vakalats</b>
+                                    <span>Filled from the case file</span>
+                                </li>
+                                <li>
+                                    <b>Clause library</b>
+                                    <span>Reuse your own best paragraphs</span>
+                                </li>
+                                <li>
+                                    <b>Version history</b>
+                                    <span>See who changed what, and when</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="fcol reveal">
+                            <h3>
+                                Clients <span>06</span>
+                            </h3>
+                            <ul>
+                                <li>
+                                    <b>Client app</b>
+                                    <span>Free, in their language</span>
+                                </li>
+                                <li>
+                                    <b>Plain-language updates</b>
+                                    <span>Written for the client, not the court</span>
+                                </li>
+                                <li>
+                                    <b>WhatsApp &amp; SMS alerts</b>
+                                    <span>Dates and reminders where clients read them</span>
+                                </li>
+                                <li>
+                                    <b>Document requests</b>
+                                    <span>Ask for papers, receive them in the file</span>
+                                </li>
+                                <li>
+                                    <b>Consultations</b>
+                                    <span>Book calls and visits</span>
+                                </li>
+                                <li>
+                                    <b>Fee receipts</b>
+                                    <span>Issue and track fee and expenses</span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="fcol reveal">
+                            <h3>
+                                Office <span>06</span>
+                            </h3>
+                            <ul>
+                                <li>
+                                    <b>Juniors &amp; clerks</b>
+                                    <span>Each sees only what you share</span>
+                                </li>
+                                <li>
+                                    <b>Task board</b>
+                                    <span>Filing, copying, service and follow-ups</span>
+                                </li>
+                                <li>
+                                    <b>Institutional panels</b>
+                                    <span>Bank and NBFC matters with reports</span>
+                                </li>
+                                <li>
+                                    <b>Fee ledger</b>
+                                    <span>Billed, received and pending by client</span>
+                                </li>
+                                <li>
+                                    <b>Reports</b>
+                                    <span>Matters by court, stage and outcome</span>
+                                </li>
+                                <li>
+                                    <b>Every device</b>
+                                    <span>Phone, tablet and desktop, in sync</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- =================== SECTION: pricing =================== -->
+            <!-- TODO: pricing below is INDICATIVE for the demo. Confirm before launch. -->
+            <section id="pricing" class="band dark" aria-labelledby="price-h">
+                <div class="wrap">
+                    <div class="sec-head reveal">
+                        <span class="eyebrow">Pricing</span>
+                        <h2 id="price-h">
+                            Start free. <em class="it">Upgrade when your diary fills up.</em>
+                        </h2>
+                        <p class="small">Indicative launch pricing. Final prices will be announced at launch.</p>
+                    </div>
+                    <div class="plans">
+                        <div class="plan reveal">
+                            <h3>Advocate</h3>
+                            <div class="price">
+                                ₹799<small> / month</small>
+                            </div>
+                            <ul>
+                                <li>Unlimited cases &amp; cause list sync</li>
+                                <li>Limitation watch &amp; reminders</li>
+                                <li>Court-format drafting</li>
+                                <li>Client app for your clients</li>
+                            </ul>
+                            <a class="btn btn-ghost" href="#join">Join the launch list</a>
+                        </div>
+                        <div class="plan best reveal">
+                            <span class="tag">Best for chambers</span>
+                            <h3>Chamber</h3>
+                            <div class="price">
+                                ₹2,499<small> / month</small>
+                            </div>
+                            <ul>
+                                <li>Everything in Advocate</li>
+                                <li>Up to 5 advocates, plus juniors &amp; clerks</li>
+                                <li>Task board &amp; fee ledger</li>
+                                <li>AI assistant on all your files</li>
+                            </ul>
+                            <a class="btn btn-primary" href="#join">Join the launch list</a>
+                        </div>
+                        <div class="plan reveal">
+                            <h3>Firms &amp; institutions</h3>
+                            <div class="price">Let’s talk</div>
+                            <ul>
+                                <li>Bank, NBFC and corporate panels</li>
+                                <li>Matter reports for your clients</li>
+                                <li>Volume pricing &amp; central billing</li>
+                                <li>Priority support</li>
+                            </ul>
+                            <a class="btn btn-ghost" href="#join">Get in touch</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- =================== SECTION: FAQ =================== -->
+            <section id="faq" class="band light" aria-labelledby="faq-h">
+                <div class="wrap faq">
+                    <div class="sec-head reveal">
+                        <span class="eyebrow">FAQ</span>
+                        <h2 id="faq-h">
+                            Common <em class="it">questions.</em>
+                        </h2>
+                    </div>
+                    <div class="reveal">
+                        <details open>
+                            <summary>Is the client app really free?</summary>
+                            <p>Yes. People looking for legal help download and use the client app at no cost. Advocates subscribe to the practice app.</p>
+                        </details>
+                        <details>
+                            <summary>Which courts and tribunals does it support?</summary>
+                            <p>District and subordinate courts, High Courts, the Supreme Court, and tribunals and commissions including consumer commissions, RERA, DRT, NCLT and MACT. Drafting formats are organised by forum.</p>
+                        </details>
+                        <details>
+                            <summary>Does it work in Telugu and Hindi?</summary>
+                            <p>The app, the client updates and the drafting module work in English, Telugu and Hindi at launch, with all 22 scheduled languages available for drafts.</p>
+                        </details>
+                        <!-- TODO: confirm the exact security measures (hosting region, encryption, audit logs) before publishing this answer. -->
+                        <details>
+                            <summary>Who can see my client files?</summary>
+                            <p>Only you and the team members you add. Juniors and clerks see the matters you assign to them. Clients see only their own case, in plain language.</p>
+                        </details>
+                        <details>
+                            <summary>How does matching respect Bar Council rules?</summary>
+                            <p>The app does not advertise or rank advocates. Clients describe their problem, see enrolled advocates by practice area and court, and choose whom to contact.</p>
+                        </details>
+                        <details>
+                            <summary>When does it launch?</summary>
+                            <p>
+                                <span data-launch>November 2026</span> on Android, iOS and the web. Join the launch list to get early access.
+                            </p>
+                        </details>
+                    </div>
+                </div>
+            </section>
+            <!-- =================== SECTION: final CTA + waitlist =================== -->
+            <section id="join" class="band dark final" aria-labelledby="join-h">
+                <div class="wrap">
+                    <span class="eyebrow">Early access</span>
+                    <h2 id="join-h">
+                        Your next hearing, <em class="it">handled.</em>
+                    </h2>
+                    <p class="lead">
+                        Be among the first advocates and clients on <span data-brand>appvocate</span>.
+                    </p>
+                    <!-- TODO: connect to backend in initForm() -->
+                    <form class="wl" id="wl" novalidate>
+                        <label class="sr" for="wl-contact" style="position:absolute;left:-9999px">Email or mobile number</label>
+                        <input id="wl-contact" name="contact" placeholder="Email or mobile number" autocomplete="email" required>
+                        <label for="wl-role" style="position:absolute;left:-9999px">I am</label>
+                        <input type="hidden" id="wl-problem" name="problem" value="">
+                        <select id="wl-role" name="role">
+                            <option value="advocate">I’m an advocate</option>
+                            <option value="client">I need a lawyer</option>
+                            <option value="firm">Firm / institution</option>
+                        </select>
+                        <button class="btn btn-primary" type="submit">
+                            Join <span class="arrow">→</span>
+                        </button>
+                    </form>
+                    <p class="wl-msg" id="wlMsg" role="status"></p>
+                </div>
+            </section>
+        </main>
+        <!-- =================== SECTION: footer =================== -->
+        <footer class="dark">
+            <div class="wrap">
+                <div class="fgrid-foot">
+                    <div>
+                        <a class="logo" href="#top" aria-label="appvocate home">
+                            <img src="assets/logo-light.png" alt="appvocate" width="1200" height="194" class="logo-img">
+                        </a>
+                        <p class="small" style="max-width:34ch;margin-top:14px">Practice management for Indian advocates, and a direct line to them for everyone else. Made in Vijayawada.</p>
+                    </div>
+                    <div>
+                        <h6>Product</h6>
+                        <ul>
+                            <li>
+                                <a href="#intake">Features</a>
+                            </li>
+                            <li>
+                                <a href="#drafting">Drafting</a>
+                            </li>
+                            <li>
+                                <a href="#limitation">Limitation watch</a>
+                            </li>
+                            <li>
+                                <a href="#pricing">Pricing</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h6>For</h6>
+                        <ul>
+                            <li>
+                                <a href="#intake">Advocates</a>
+                            </li>
+                            <li>
+                                <a href="#features">Chambers</a>
+                            </li>
+                            <li>
+                                <a href="#pricing">Banks &amp; NBFCs</a>
+                            </li>
+                            <li>
+                                <a href="#clients">Clients</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h6>Learn</h6>
+                        <ul>
+                            <li>
+                                <a href="#faq">FAQ</a>
+                            </li>
+                            <li>
+                                <a href="#top">Blog</a>
+                            </li>
+                            <li>
+                                <a href="#top">Help centre</a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h6>Contact</h6>
+                        <ul>
+                            <li>
+                                <span class="mono" style="font-size:13px" data-email>hello@appvocate.com</span>
+                            </li>
+                            <li>
+                                <a href="#top">Privacy policy</a>
+                            </li>
+                            <li>
+                                <a href="#top">Terms of use</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="legal">
+                    <span>
+                        © 2026 <span data-brand>appvocate</span>. All rights reserved.
+                    </span>
+                    <span>Case details shown on this page are sample data.</span>
+                </div>
+            </div>
+        </footer>
+        <!-- Owner-only analytics: the button shows only to people who can edit this page -->
+        <button class="ad-pill" id="adPill" type="button" hidden data-noi18n>
+            <span class="pulse"></span>Analytics
+        </button>
+        <div class="adash" id="adash" role="dialog" aria-modal="true" aria-labelledby="ad-h" hidden data-noi18n></div>
+        <script type="module" src="/_astro/Base.astro_astro_type_script_index_0_lang.D7pAqAlR.js"></script>
+    </body>
+</html>
